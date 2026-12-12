@@ -1,267 +1,279 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nicoownsthis This</title>
-    <style>
-        body {
-            font-family: 'Super Mindset', sans-serif;
-            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
-            margin: 0;
-            padding: 0;
-            height: 100vh;
-            overflow: hidden;
-            color: #333;
-            /* Hide default cursor so the image cursor takes over */
-            cursor: none;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08080b">
+<title>NICOOO</title>
+<style>
+  :root{ --accent:#ff5c8a; }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{
+    background:#08080b;color:#ececf2;
+    font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    overflow:hidden;cursor:none;
+  }
+  body,body *{cursor:none!important}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;border:0}
+  ::selection{background:var(--accent);color:#000}
 
-        /* Custom Image Cursor */
-        .custom-cursor {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 80px; /* Adjust size here if you want it smaller or bigger */
-            height: 80px;
-            pointer-events: none; /* Allows clicking through the image */
-            z-index: 9999;
-            transform: translate(-50%, -50%);
-            
-            /* Your custom pink/white cursor */
-            background-image: url('https://www.dropbox.com/scl/fi/ysw6i06ds5hubpwyt9mwf/d77006bc6390c00cdb3c82f8641e4452.png?rlkey=rdh8ba7pupsol4qih63qcchl6&st=86ije9zd&raw=1');
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-        }
+  #bg{
+    position:fixed;inset:0;z-index:-2;
+    background-size:cover;background-position:center;
+    animation:bgIn 2s ease both;
+  }
+  @keyframes bgIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+  #bg::after{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(120% 90% at 50% 0%,rgba(0,0,0,.25),rgba(0,0,0,.85));
+  }
+  #snow{position:fixed;inset:0;z-index:-1;pointer-events:none}
 
-        /* High-Quality Background Image Layer */
-        .bg-image {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            /* Your newly updated background image */
-            background-image: url('https://www.dropbox.com/scl/fi/dqg2xii9mecqvxpas3yit/wp13485676.jpg?rlkey=8t70vltwii09ro2ih0p4la89i&st=tp4szl7a&raw=1');
-            background-size: cover;
-            background-position: center;
-            z-index: 1; /* Sits behind rain and text */
-            opacity: 0;
-            transition: opacity 1.5s ease; /* Smooth 1.5s fade-in */
-        }
+  #enter{
+    position:fixed;inset:0;z-index:50;background:#08080b;
+    display:grid;place-items:center;transition:opacity .8s ease;
+  }
+  #enter span{
+    font-size:12px;letter-spacing:.4em;text-transform:uppercase;
+    color:#9a9aa8;animation:blink 1.6s ease-in-out infinite;
+  }
+  @keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
+  #enter.gone{opacity:0;pointer-events:none}
 
-        .bg-image.show {
-            opacity: 1;
-        }
+  main{min-height:100%;display:grid;place-items:center;padding:56px 16px 90px;overflow-y:auto}
+  .card{
+    width:100%;max-width:400px;text-align:center;position:relative;
+    padding:30px 24px 20px;border-radius:22px;
+    border:1px solid rgba(255,255,255,.1);
+    background:rgba(12,12,17,.55);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    box-shadow:0 40px 90px -40px #000,0 0 0 1px rgba(255,255,255,.02) inset;
+    opacity:0;transform:translateY(18px) scale(.97);
+    transition:opacity .9s cubic-bezier(.2,1,.3,1),transform .9s cubic-bezier(.2,1,.3,1);
+  }
+  .card.in{opacity:1;transform:none}
 
-        /* Rain Canvas container */
-        #rain-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none; /* Let clicks pass right through to buttons/content */
-            z-index: 2; /* Sits above background, behind overlay and content */
-        }
+  .ava{
+    width:100px;height:100px;border-radius:50%;object-fit:cover;display:block;
+    margin:0 auto 14px;border:2px solid var(--accent);background:#14141b;
+    box-shadow:0 0 0 6px rgba(255,255,255,.03),0 0 46px -10px var(--accent);
+  }
+  h1{font-size:23px;margin:0 0 6px;letter-spacing:.01em}
+  .tag{font-size:11.5px;color:var(--accent);letter-spacing:.05em}
+  .bio{font-size:12.5px;color:#b6b6c4;margin:12px 0 0;white-space:pre-wrap}
 
-        .overlay {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.75);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 100;
-            transition: opacity 1s ease;
-            cursor: none; 
-        }
+  .music{
+    display:flex;align-items:center;gap:10px;margin:20px 0 0;padding:9px 11px;
+    border:1px solid rgba(255,255,255,.1);border-radius:11px;
+    background:rgba(255,255,255,.035);
+  }
+  .music.hide{display:none}
+  .music button{
+    width:28px;height:28px;border-radius:50%;background:var(--accent);color:#000;
+    flex:none;font-size:11px;line-height:1;display:grid;place-items:center;
+  }
+  .mm{flex:1;min-width:0;text-align:left}
+  .mm .t{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cfcfda}
+  .mm .bar{height:3px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:5px;overflow:hidden}
+  .mm .bar i{display:block;height:100%;width:0;background:var(--accent)}
+  input[type=range]{width:54px;flex:none;accent-color:var(--accent)}
 
-        .click-text {
-            font-size: 3rem;
-            color: white;
-            text-align: center;
-            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
-            cursor: none;
-        }
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}
+  .links:empty{display:none}
+  .chip{
+    display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:11px;
+    border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);
+    font-size:12px;transition:.16s;overflow:hidden;
+  }
+  .chip:hover{background:var(--accent);border-color:var(--accent);color:#000}
+  .chip img{width:16px;height:16px;flex:none;object-fit:contain;border-radius:4px}
+  .chip .let{
+    width:16px;height:16px;flex:none;display:grid;place-items:center;border-radius:4px;
+    background:rgba(255,255,255,.14);font-size:9px;font-weight:700;text-transform:uppercase;
+  }
+  .chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-        /* Absolutely centered translucent, clear glass box */
-        .content {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0.8);
-            z-index: 3; /* Elevated above the rain canvas */
-            text-align: center;
-            padding: 40px;
-            
-            /* Lower opacity (45% white) to make it much more see-through */
-            background: rgba(255, 255, 255, 0.45); 
-            /* Lighter blur (12px) so background elements behind it look clearer */
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            /* Slightly stronger frosty white border highlight */
-            border: 1.5px solid rgba(255, 255, 255, 0.6); 
-            
-            border-radius: 24px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
-            max-width: 500px;
-            width: 90%;
-            
-            /* Start invisible and shrunk */
-            opacity: 0;
-            /* Smooth transitions for scale and opacity */
-            transition: opacity 1s cubic-bezier(0.34, 1.56, 0.64, 1), transform 1s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
+  .foot{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);
+    font-size:10px;color:#75758a;letter-spacing:.08em;text-transform:uppercase;
+  }
 
-        /* Keeps perfect centering while scaling up on enter */
-        .content.show {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(1);
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            margin: 0;
-            color: #e91e63;
-            line-height: 1.2;
-            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.4);
-        }
-
-        .hidden {
-            display: none !important;
-        }
-    </style>
+  #cdot,#cring{position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;z-index:99;opacity:0;transition:opacity .25s}
+  #cdot{width:6px;height:6px;background:var(--accent);margin:-3px 0 0 -3px}
+  #cring{width:30px;height:30px;border:1.5px solid var(--accent);margin:-15px 0 0 -15px;transition:opacity .25s,width .2s,height .2s,margin .2s}
+  body.live #cdot,body.live #cring{opacity:1}
+  body.live #cring.big{width:50px;height:50px;margin:-25px 0 0 -25px}
+  @media(hover:none){#cdot,#cring{display:none}body,body *{cursor:auto!important}}
+</style>
 </head>
 <body>
 
-    <div id="custom-cursor" class="custom-cursor"></div>
+<div id="bg"></div>
+<canvas id="snow"></canvas>
+<div id="cdot"></div><div id="cring"></div>
 
-    <!-- Background Image Layer -->
-    <div id="bg-image" class="bg-image"></div>
+<div id="enter"><span>click to enter</span></div>
 
-    <!-- Rain Canvas Element (Renamed ID from snow-canvas) -->
-    <canvas id="rain-canvas"></canvas>
+<main>
+  <div class="card" id="card">
+    <img class="ava" id="ava" alt="">
+    <h1>NICOOO</h1>
+    <div class="tag">click edit to start</div>
+    <p class="bio">Never bite the hand that feeds you</p>
 
-    <div id="overlay" class="overlay">
-        <div class="click-text">CLICK ANYWHERE TO ENTER</div>
+    <div class="music" id="music">
+      <button id="play">▶</button>
+      <div class="mm"><div class="t" id="title"></div><div class="bar"><i id="prog"></i></div></div>
+      <input type="range" id="vol" min="0" max="100" value="70">
     </div>
 
-    <div id="content" class="content">
-        <h1>Eibd owns this website and is a larp</h1>
-    </div>
+    <div class="links" id="links"></div>
 
-    <audio id="bgmusic" loop preload="auto">
-        <source src="https://www.dropbox.com/scl/fi/y66dxtu8y6snyr0d8m4p0/SpotiDown.App-Blue-Bands-Weiland.mp3?rlkey=4u8sava6vm31v60rmg85tvvuo&st=ks0dp4ew&dl=1" type="audio/mpeg">
-    </audio>
+    <div class="foot"><span id="views"></span><span>·</span><span>est. 2026</span></div>
+  </div>
+</main>
 
-    <script>
-        const overlay = document.getElementById('overlay');
-        const content = document.getElementById('content');
-        const bgImage = document.getElementById('bg-image');
-        const audio = document.getElementById('bgmusic');
-        const cursor = document.getElementById('custom-cursor');
-        const canvas = document.getElementById('rain-canvas');
-        
-        // Setup custom cursor movement safely
-        if (cursor) {
-            document.addEventListener('mousemove', (e) => {
-                cursor.style.left = e.clientX + 'px';
-                cursor.style.top = e.clientY + 'px';
-            });
-        }
+<audio id="song" loop preload="auto"></audio>
 
-        // --- RAINFALL EFFECT LOGIC ---
-        if (canvas) {
-            const ctx = canvas.getContext('2d');
-            let width = canvas.width = window.innerWidth;
-            let height = canvas.height = window.innerHeight;
+<script>
+/* ---------- your profile ---------- */
+const MUSIC = "file:///E:/%D1%84%D1%80%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9%202.0%20(slowed%20+%20reverb)%20-%20potasovka.mp3";
+const AVA = "data:image/jpeg;base64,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";
 
-            const maxRaindrops = 140; // Amount of rain on screen
-            const raindrops = [];
+const LINKS = [
+  { url: "https://fatality.win/members/xodusvv.86184", label: "fatality", icon: "https://www.google.com/s2/favicons?sz=64&domain=fatality.win" },
+  { url: "https://t.me/goryslut", label: "t", icon: "https://www.google.com/s2/favicons?sz=64&domain=t.me" }
+];
+/* -------------------------------- */
 
-            // Generate initial parameters for each raindrop
-            for (let i = 0; i < maxRaindrops; i++) {
-                raindrops.push({
-                    x: Math.random() * width,
-                    y: Math.random() * height,
-                    length: Math.random() * 20 + 10, // Length of the drop line
-                    speed: Math.random() * 12 + 12,  // Faster downward velocity
-                    opacity: Math.random() * 0.2 + 0.15 // Soft transparency variants
-                });
-            }
+document.getElementById('bg').style.backgroundImage = 'url("data:image/jpeg;base64,__BG__")';
+document.getElementById('ava').src = AVA;
 
-            // Keep canvas matched to window resize
-            window.addEventListener('resize', () => {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-            });
+/* links */
+const linkBox = document.getElementById('links');
+LINKS.forEach(l => {
+  const a = document.createElement('a');
+  a.className = 'chip';
+  a.href = l.url;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  const img = new Image();
+  img.alt = ''; img.src = l.icon;
+  img.onerror = () => {
+    const s = document.createElement('span');
+    s.className = 'let';
+    s.textContent = (l.label || '?')[0].toUpperCase();
+    img.replaceWith(s);
+  };
+  const sp = document.createElement('span');
+  sp.textContent = l.label;
+  a.append(img, sp);
+  linkBox.appendChild(a);
+});
 
-            function drawRain() {
-                ctx.clearRect(0, 0, width, height);
-                
-                // Adjust drop width and line cap properties for a smooth stretch
-                ctx.lineWidth = 1.5;
-                ctx.lineCap = 'round';
-                
-                for (let i = 0; i < maxRaindrops; i++) {
-                    const r = raindrops[i];
-                    
-                    // Soft dark translucent color for visibility against white backgrounds
-                    ctx.strokeStyle = `rgba(0, 0, 0, ${r.opacity})`;
-                    ctx.beginPath();
-                    
-                    // Draw raindrop with a tiny horizontal offset (slight slant/angle)
-                    ctx.moveTo(r.x, r.y);
-                    ctx.lineTo(r.x + 1, r.y + r.length);
-                    ctx.stroke();
+/* music */
+const song = document.getElementById('song');
+const playBtn = document.getElementById('play');
+const musicBar = document.getElementById('music');
+if(MUSIC){
+  song.src = MUSIC;
+  song.volume = .7;
+  document.getElementById('title').textContent =
+    decodeURIComponent(MUSIC.split('/').pop()).replace(/\.\w{2,4}$/, '');
+} else {
+  musicBar.classList.add('hide');
+}
+playBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  song.paused ? song.play().catch(()=>{}) : song.pause();
+});
+song.addEventListener('play', () => playBtn.textContent = '❚❚');
+song.addEventListener('pause', () => playBtn.textContent = '▶');
+song.addEventListener('timeupdate', () => {
+  if(song.duration) document.getElementById('prog').style.width = (song.currentTime / song.duration * 100) + '%';
+});
+document.getElementById('vol').addEventListener('input', e => song.volume = e.target.value / 100);
 
-                    // Update raindrop position based on speed
-                    r.y += r.speed;
-                    r.x += 0.5; // Controls uniform light breeze slant
+/* enter */
+let entered = false;
+function begin(){
+  if(entered) return;
+  entered = true;
+  document.getElementById('enter').classList.add('gone');
+  setTimeout(() => document.getElementById('enter').remove(), 900);
+  document.getElementById('card').classList.add('in');
+  if(MUSIC) song.play().catch(()=>{});
+}
+addEventListener('click', begin);
+addEventListener('keydown', begin);
+addEventListener('touchstart', begin, { passive: true });
 
-                    // If a raindrop falls past the bottom, reset it back to the top
-                    if (r.y > height) {
-                        raindrops[i] = {
-                            x: Math.random() * width,
-                            y: -20,
-                            length: r.length,
-                            speed: r.speed,
-                            opacity: r.opacity
-                        };
-                    }
-                }
-                requestAnimationFrame(drawRain);
-            }
+/* cursor */
+const dot = document.getElementById('cdot'), ring = document.getElementById('cring');
+let rx = innerWidth / 2, ry = innerHeight / 2;
+addEventListener('mousemove', e => {
+  document.body.classList.add('live');
+  dot.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
+  rx += (e.clientX - rx) * .18;
+  ry += (e.clientY - ry) * .18;
+  ring.style.transform = `translate(${rx}px,${ry}px)`;
+});
+addEventListener('mouseover', e => {
+  ring.classList.toggle('big', !!e.target.closest('a,button,input'));
+});
+addEventListener('mouseleave', () => document.body.classList.remove('live'));
+(function glide(){
+  rx += (rx - rx) * .2;
+  requestAnimationFrame(glide);
+})();
 
-            // Initialize Rain Loop
-            drawRain();
-        }
+/* snow */
+const cv = document.getElementById('snow'), cx = cv.getContext('2d');
+let W, H, flakes = [];
+function size(){
+  W = cv.width = innerWidth;
+  H = cv.height = innerHeight;
+  flakes = Array.from({ length: 110 }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: .8 + Math.random() * 2.4,
+    v: .35 + Math.random() * 1,
+    a: .3 + Math.random() * .55,
+    w: Math.random() * Math.PI * 2
+  }));
+}
+size();
+addEventListener('resize', size);
+(function fall(){
+  cx.clearRect(0, 0, W, H);
+  for(const f of flakes){
+    cx.fillStyle = `rgba(255,255,255,${f.a})`;
+    cx.beginPath();
+    cx.arc(f.x + Math.sin(f.w) * 14, f.y, f.r, 0, 7);
+    cx.fill();
+    f.y += f.v;
+    f.w += .02;
+    if(f.y > H + 12){
+      f.y = -12;
+      f.x = Math.random() * W;
+    }
+  }
+  requestAnimationFrame(fall);
+})();
 
-        // --- ENTER EXPERIENCE LOGIC ---
-        function startExperience() {
-            if (overlay) overlay.style.opacity = '0';
-            
-            // Safety check: only transition background if the HTML element exists
-            if (bgImage) bgImage.classList.add('show');
-
-            setTimeout(() => {
-                if (overlay) overlay.classList.add('hidden');
-                // Safety check: only show content if the element exists
-                if (content) content.classList.add('show');
-            }, 800);
-
-            if (audio) {
-                audio.volume = 0.7;
-                audio.play().catch(() => {});
-            }
-        }
-
-        // Listen for clicks or touches anywhere to enter
-        document.addEventListener('click', startExperience, { once: true });
-        document.addEventListener('touchstart', startExperience, { once: true });
-    </script>
+/* views */
+(async () => {
+  const el = document.getElementById('views');
+  try{
+    const ns = 'biopage' + (location.hostname.replace(/\W/g, '') || 'local');
+    const r = await fetch('https://abacus.jasoncameron.dev/hit/' + ns + '/creator');
+    const j = await r.json();
+    el.textContent = j.value + ' views';
+  }catch(e){ el.textContent = ''; }
+})();
+</script>
 </body>
 </html>
